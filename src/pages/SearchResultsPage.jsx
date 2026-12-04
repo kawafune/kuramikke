@@ -10,6 +10,7 @@ import { FacilityMap } from '../components/search/FacilityMap';
 import { SearchTypeTabs } from '../components/search/SearchTypeTabs';
 import { EmergencyNotice } from '../components/search/EmergencyNotice';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useNoindex } from '../hooks/useNoindex';
 import { PREFECTURES } from '../data/nav';
 import { todayStatus } from '../lib/today';
 import { distanceKm } from '../lib/distance';
@@ -131,6 +132,7 @@ const RefineForm = ({ params, items, onSubmit }) => {
 // 検索結果（原案08）
 export const SearchResultsPage = () => {
   usePageTitle('検索結果｜病院を探す');
+  useNoindex();
   const [sp, setSp] = useSearchParams();
   const params = readParams(sp);
   const [showMap, setShowMap] = useState(false);

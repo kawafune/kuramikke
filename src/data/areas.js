@@ -1,8 +1,8 @@
-// 区ごとの一覧ページを作る地域（第1段階：東京の数区）。ここに足すと、一覧ページ・サイトマップ・事前生成のHTMLが、自動で増える。
-// 段階：①数区で試す（いま） → ②東京23区 → ③全国。広げる前に、Search Console で、登録数の伸びを確認する（docs/todo.md）。
+// 区ごとの一覧ページを作る地域（第2段階：東京23区）。ここに足すと、一覧ページ・サイトマップ・事前生成のHTMLが、自動で増える。
+// 段階：①数区で試す（済） → ②東京23区（いま） → ③全国（23区の入口・一覧の登録を確認してから）。
 // slug は、URLに使う（/area/setagaya）。pref・city は、公的データの表記（public/data/medical/13.json など）と同じにする。
 export const AREAS = [
-  // consult：その区の公式サイトの、高齢者の相談窓口（地域包括支援センター）の一覧ページ。区の公式サイトのURL（2026-11-25 に検索で確認）。
+  // consult：その区の公式サイトの、高齢者の相談窓口（地域包括支援センター）の一覧ページ。区の公式サイトのURL（世田谷・杉並・中野は 2026-11-25、残り20区は 2026-12-04 に検索で確認。千代田・中央は区の相談の案内ページ）。
   // 区が組み替えるとリンク切れになるので、年1回、開いて確かめる（docs/todo.md）。
   { slug: 'setagaya', pref: '東京', prefCode: '13', city: '世田谷区',
     consult: { name: 'あんしんすこやかセンター（地域包括支援センター）', url: 'https://www.city.setagaya.lg.jp/02087/2429.html', note: '区内の各地域に置かれた、高齢者とご家族の身近な相談窓口です。担当する地域は、一覧で確かめられます。' } },
@@ -10,6 +10,46 @@ export const AREAS = [
     consult: { name: '高齢者総合相談窓口 ケア24（地域包括支援センター）', url: 'https://www.city.suginami.tokyo.jp/s039/1205.html', note: '区内20か所にある、高齢者の総合相談窓口です。担当する地域ごとの、連絡先を確かめられます。' } },
   { slug: 'nakano', pref: '東京', prefCode: '13', city: '中野区',
     consult: { name: '地域包括支援センター（担当区域一覧）', url: 'https://www.city.tokyo-nakano.lg.jp/kenko_hukushi/kourei/sodan/chikihokatsushien/tantokuiki.html', note: '住んでいる地域によって、担当のセンターが決まっています。担当区域の一覧で、確かめられます。' } },
+  { slug: 'chiyoda', pref: '東京', prefCode: '13', city: '千代田区',
+    consult: { name: '高齢者サービス・介護保険の相談（高齢者あんしんセンター）', url: 'https://www.city.chiyoda.lg.jp/koho/kenko/koresha/sodan.html', note: '高齢者の相談窓口です。地域の「高齢者あんしんセンター（地域包括支援センター）」や、区の総合相談の案内があります。' } },
+  { slug: 'chuo', pref: '東京', prefCode: '13', city: '中央区',
+    consult: { name: 'おとしより相談センター（地域包括支援センター）', url: 'https://www.city.chuo.lg.jp/a0029/faq/kenkouiryou/koureikaigo/0013.html', note: '高齢者とご家族の、介護の相談窓口です。お住まいの住所によって、担当のセンターが決まっています。' } },
+  { slug: 'minato', pref: '東京', prefCode: '13', city: '港区',
+    consult: { name: '高齢者相談センター（地域包括支援センター）', url: 'https://www.city.minato.tokyo.jp/kaigoyobou/kuse/shitekanri/shisetsu/21/04/index.html', note: '区内5つの地区にある、高齢者の相談窓口です。お住まいの地区の担当センターを確かめられます。' } },
+  { slug: 'shinjuku', pref: '東京', prefCode: '13', city: '新宿区',
+    consult: { name: '高齢者総合相談センター（地域包括支援センター）', url: 'https://www.city.shinjuku.lg.jp/fukushi/file05_03_00002.html', note: '区内の各地域にある、高齢者の総合相談窓口です。担当する地域と連絡先を確かめられます。' } },
+  { slug: 'bunkyo', pref: '東京', prefCode: '13', city: '文京区',
+    consult: { name: '高齢者あんしん相談センター（地域包括支援センター）', url: 'https://www.city.bunkyo.lg.jp/b017/p003149/index.html', note: '区内の各地区にある、高齢者の相談窓口です。地区ごとのセンターと連絡先を確かめられます。' } },
+  { slug: 'taito', pref: '東京', prefCode: '13', city: '台東区',
+    consult: { name: '地域包括支援センターのご案内', url: 'https://www.city.taito.lg.jp/kenkohukusi/korei/koreishasodan/chiikihokatsujien.html', note: '健康・介護・物忘れなどの相談を受ける窓口です。お住まいの地域の担当センターを確かめられます。' } },
+  { slug: 'sumida', pref: '東京', prefCode: '13', city: '墨田区',
+    consult: { name: '高齢者支援総合センター（地域包括支援センター）', url: 'https://www.city.sumida.lg.jp/sisetu_info/hukusisisetu/zaitakukaigosien/index.html', note: '区内8か所にある、高齢者の総合相談窓口です。担当する地域ごとのセンターを確かめられます。' } },
+  { slug: 'koto', pref: '東京', prefCode: '13', city: '江東区',
+    consult: { name: '長寿サポートセンター（地域包括支援センター）', url: 'https://www.city.koto.lg.jp/211501/fukushi/koresha/madoguchi/support/17903.html', note: '区内の各地区にある、高齢者の相談窓口です。センターごとの所在地・電話・担当地区の一覧があります。' } },
+  { slug: 'shinagawa', pref: '東京', prefCode: '13', city: '品川区',
+    consult: { name: '在宅介護支援センター', url: 'https://www.city.shinagawa.tokyo.jp/shisetsu/fukushishisetsu/1008167/1008171.html', note: '区内20か所にある、在宅介護や生活支援の相談窓口です。住所地を担当するセンターに、相談できます。' } },
+  { slug: 'meguro', pref: '東京', prefCode: '13', city: '目黒区',
+    consult: { name: '地域包括支援センター', url: 'https://www.city.meguro.tokyo.jp/fukushisougou/kenkoufukushi/koureisha/hokatsu.html', note: '区内5か所にある、身近な相談窓口です。お住まいの地区のセンターへ、ご相談ください。' } },
+  { slug: 'ota', pref: '東京', prefCode: '13', city: '大田区',
+    consult: { name: '地域包括支援センター', url: 'https://www.city.ota.tokyo.jp/seikatsu/fukushi/kourei/sodan/sawayaka-support.html', note: '高齢者の介護や暮らしの相談窓口です。センターごとの所在地・電話・担当地域を確かめられます。' } },
+  { slug: 'shibuya', pref: '東京', prefCode: '13', city: '渋谷区',
+    consult: { name: '地域包括支援センター', url: 'https://www.city.shibuya.tokyo.jp/shisetsu/iryo-fukushi-shisetsu/chiiki-center/', note: '高齢者の福祉・介護の総合相談窓口です。センターごとの所在地と連絡先を確かめられます。' } },
+  { slug: 'toshima', pref: '東京', prefCode: '13', city: '豊島区',
+    consult: { name: '高齢者総合相談センター（地域包括支援センター）', url: 'https://www.city.toshima.lg.jp/378/kenko/koresha/sodancenter/016893/index.html', note: '区内にある、高齢者の総合相談窓口です。担当する地域ごとのセンターを確かめられます。' } },
+  { slug: 'kita', pref: '東京', prefCode: '13', city: '北区',
+    consult: { name: '高齢者あんしんセンター（地域包括支援センター）', url: 'https://www.city.kita.lg.jp/socialcare-health/elderly/1008636/1008642.html', note: '高齢者の相談窓口です。センターごとの住所・電話・担当町名の一覧があります。' } },
+  { slug: 'arakawa', pref: '東京', prefCode: '13', city: '荒川区',
+    consult: { name: '地域包括支援センター', url: 'https://www.city.arakawa.tokyo.jp/a028/koureishairyou/soudammadoguchi/houkatsu.html', note: '区内8つの地域にある、高齢者の相談窓口です。所在地・電話・担当地区の一覧があります。' } },
+  { slug: 'itabashi', pref: '東京', prefCode: '13', city: '板橋区',
+    consult: { name: 'おとしより相談センター（地域包括支援センター）', url: 'https://www.city.itabashi.tokyo.jp/kenko/kourei/soudan/1016108/index.html', note: '高齢者の相談窓口です。お住まいの地域から、担当のセンターを確かめられます。' } },
+  { slug: 'nerima', pref: '東京', prefCode: '13', city: '練馬区',
+    consult: { name: '地域包括支援センター（医療と介護の相談窓口）', url: 'https://www.city.nerima.tokyo.jp/shisetsu/koreikaigo/chiikihokatsushisho/index.html', note: '医療と介護の相談窓口です。センターごとの所在地・電話・担当地域を確かめられます。' } },
+  { slug: 'adachi', pref: '東京', prefCode: '13', city: '足立区',
+    consult: { name: '地域包括支援センター（ホウカツ）をさがす', url: 'https://www.city.adachi.tokyo.jp/care-s/fukushi-kenko/koresha/houkatu-itiran.html', note: '高齢者の相談窓口です。センターごとの電話・所在地・担当町名の一覧があります。' } },
+  { slug: 'katsushika', pref: '東京', prefCode: '13', city: '葛飾区',
+    consult: { name: '高齢者総合相談センター（地域包括支援センター）', url: 'https://www.city.katsushika.lg.jp/kenkou/1000052/1015540/1015641.html', note: '区内の各地域にある、高齢者の総合相談窓口です。担当するセンターを確かめられます。' } },
+  { slug: 'edogawa', pref: '東京', prefCode: '13', city: '江戸川区',
+    consult: { name: '熟年相談室（地域包括支援センター）', url: 'https://www.city.edogawa.tokyo.jp/e040/kuseijoho/gaiyo/shisetsuguide/bunya/kenkofukushi/jukunensha/shiencenter.html', note: '区では「熟年相談室」と呼ばれる、高齢者の相談窓口です。所在地と連絡先の一覧があります。' } },
 ];
 
 export const AREA_BY_SLUG = Object.fromEntries(AREAS.map((a) => [a.slug, a]));

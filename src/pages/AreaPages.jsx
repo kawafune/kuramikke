@@ -62,11 +62,11 @@ export const AreaHubPage = () => {
       <Breadcrumb items={[{ label: '病院・介護施設を探す', to: '/search' }, { label: area.city }]} />
       <div className="max-w-[760px] mx-auto px-4 py-10 md:py-14">
         <SectionTitle as="h1">{area.city}の病院・老人ホーム・介護施設</SectionTitle>
-        <p className="mb-10">{area.city}には、病院・診療所が{counts.hospitals.toLocaleString()}件、老人ホーム・介護施設が{counts.nursing.toLocaleString()}件あります。老人ホーム・介護施設でいちばん多いのは「{careTypes[0]?.[0]}」（{careTypes[0]?.[1]}件）、病院・診療所では「{depts[0]?.[0]}」を診る施設が最も多く、{depts[0]?.[1]}件です。</p>
+        <p className="mb-10">{area.city}には、病院・診療所が{counts.hospitals.toLocaleString()}件、老人ホーム・介護施設が{counts.nursing.toLocaleString()}件あります。{careTypes[0] && `老人ホーム・介護施設でいちばん多いのは「${careTypes[0][0]}」（${careTypes[0][1]}件）、`}{depts[0] && `病院・診療所では「${depts[0][0]}」を診る施設が最も多く、${depts[0][1]}件です。`}</p>
 
         <section aria-labelledby="hub-care" className="mb-10">
           <h2 id="hub-care" className="text-[1.15rem] border-l-[6px] border-gold pl-3 mb-4">{area.city}の老人ホーム・介護施設（種類別）</h2>
-          <CountTable caption={`${area.city}の老人ホーム・介護施設の種類別の件数`} rows={careTypes} />
+          {careTypes.length > 0 ? <CountTable caption={`${area.city}の老人ホーム・介護施設の種類別の件数`} rows={careTypes} /> : <p className="text-[0.9rem]">公的データに載っている施設は、いまのところありません。</p>}
           <p className="mt-3 text-[0.9rem]"><Link to={listPath(slug, 'nursing')} className="text-gold-deep underline underline-offset-4">{area.city}の老人ホーム・介護施設の一覧を見る（{counts.nursing.toLocaleString()}件）</Link></p>
         </section>
 

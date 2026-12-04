@@ -5,6 +5,7 @@ import { SectionTitle } from '../components/ui/SectionTitle';
 import { Button } from '../components/ui/Button';
 import { HospitalCard } from '../components/search/HospitalCard';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useNoindex } from '../hooks/useNoindex';
 import { useFavorites } from '../hooks/useFavorites';
 import { usePrefsData } from '../hooks/useMedical';
 import { prefCodeOfId } from '../data/medical';
@@ -12,6 +13,7 @@ import { prefCodeOfId } from '../data/medical';
 // お気に入りの病院（この端末に保存したもの）
 export const FavoritesPage = () => {
   usePageTitle('お気に入りの病院');
+  useNoindex();
   const { ids } = useFavorites();
   const codes = [...new Set(ids.map(prefCodeOfId))].sort().join(',');
   const { items, loading, error } = usePrefsData(codes);

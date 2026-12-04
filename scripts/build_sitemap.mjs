@@ -44,6 +44,15 @@ chunks(read('src/data/businessPages.js'), 'path').filter(isPublic).forEach((c) =
 urls.push('/sitemap');
 
 const unique = [...new Set(urls)];
-const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${unique.map((u) => `  <url><loc>${BASE}${u}</loc></url>`).join('\n')}\n</urlset>\n`;
-writeFileSync('public/sitemap.xml', xml);
-console.log(`sitemap.xml：${unique.length}ページ（${BASE}）`);
+const MAX_PER_FILE = 40000; // sitemap の上限は1ファイル5万件。超えるときは、分割して sitemap.xml を「目次」にする（全国に広げたときのため）
+const urlset = (list) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.map((u) => `  <url><loc>${BASE}${u}</loc></url>`).join('\n')}\n</urlset>\n`;
+if (unique.length <= MAX_PER_FILE) {
+  writeFileSync('public/sitemap.xml', urlset(unique));
+  console.log(`sitemap.xml：${unique.length}ページ（${BASE}）`);
+} else {
+  const parts = [];
+  for (let i = 0; i < unique.length; i += MAX_PER_FILE) parts.push(unique.slice(i, i + MAX_PER_FILE));
+  parts.forEach((list, i) => writeFileSync(`public/sitemap-${i + 1}.xml`, urlset(list)));
+  writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${parts.map((_, i) => `  <sitemap><loc>${BASE}/sitemap-${i + 1}.xml</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
+  console.log(`sitemap.xml（目次）＋ ${parts.length}ファイル：${unique.length}ページ（${BASE}）`);
+}
